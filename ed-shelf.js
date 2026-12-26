@@ -46,6 +46,21 @@ var HBX = {
       "callNumber": "ED 100.06",
       "slug": "weber-hive-hope-sharette-connections",
       "name": "Who Connects to Whom: Hope of Utah, Sistema Utah and the Book Lists"
+    },
+    {
+      "callNumber": "ED 100.07",
+      "slug": "weber-schools-class-size-budget",
+      "name": "Fewer Students, More Large Classes: Follow Weber's School Budget"
+    },
+    {
+      "callNumber": "ED 100.08",
+      "slug": "utah-fits-all-weber",
+      "name": "Utah Fits All: What Weber County's 1,068 Counts"
+    },
+    {
+      "callNumber": "ED 100.09",
+      "slug": "all-private-or-charter",
+      "name": "What If Every Utah School Were Private, or a Charter?"
     }
   ],
   "shelves": {
