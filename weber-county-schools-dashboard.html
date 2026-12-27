@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compare Every Public School in Weber County | The Weber County Hive</title>
+<meta name="description" content="Test scores, class size, teachers and spending for 88 public school locations in Weber County, from the state’s own files. Pick any two and compare.">
+<meta property="og:title" content="Compare Every Public School in Weber County">
+<meta property="og:description" content="Test scores, class size, teachers and spending for 88 public school locations in Weber County, from the state’s own files. Pick any two and compare.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://weber-county-hive.github.io/Education/weber-county-schools-dashboard.html">
+<meta property="og:image" content="https://weber-county-hive.github.io/Education/weber-schools-compare-1.png">
+<link rel="icon" type="image/png" href="hive-bee-mark.png">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+:root{
+  --paper:#FFFFFF; --paper-2:#F2F5FA; --ink:#14213D; --ink-soft:#3E4C66;
+  --band:#0F1F3D; --band-2:#1E3A8A;
+  --rust:#1D4ED8; --rust-dark:#0F1F3D;
+  --amber:#1D4ED8; --amber-bg:#E6ECF7;
+  --line:#D5DCE8;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--paper);color:var(--ink);font-family:'Source Sans 3',sans-serif;line-height:1.65;font-size:19px;}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px;}
+a{color:var(--rust);}
+h1,h2,h3{font-family:'Playfair Display',serif;color:var(--ink);}
+
+.topbar{background:var(--ink);color:var(--amber-bg);padding:10px 0;font-family:'IBM Plex Mono',monospace;font-size:12px;}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;}
+.topbar a{color:var(--amber-bg);text-decoration:none;opacity:.85;}
+.topbar a:hover{opacity:1;text-decoration:underline;}
+
+header.band{background:linear-gradient(135deg,var(--band),var(--band-2));color:#f0ece0;padding:38px 0 32px;border-bottom:5px solid var(--amber);}
+.kicker{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#93C5FD;margin-bottom:10px;}
+h1.title{font-size:clamp(28px,5vw,42px);color:#fff;line-height:1.18;font-weight:700;}
+.dek{margin-top:14px;font-size:19px;color:#E6ECF7;max-width:660px;}
+.caselabel{display:inline-block;margin-top:18px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.1em;color:#0F1F3D;background:#93C5FD;padding:5px 14px;border-radius:20px;}
+
+.section{padding:36px 0;border-bottom:1px solid var(--line);}
+.section h2{font-size:25px;margin-bottom:14px;}
+.section .lead{font-size:17px;color:var(--ink-soft);margin-bottom:16px;}
+.section p{margin:0 0 14px;}
+
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:18px 0;}
+.stat{background:var(--paper-2);border:1px solid var(--line);border-top:3px solid var(--amber);padding:16px 18px;}
+.stat .num{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--amber);line-height:1.15;}
+.stat .label{margin-top:6px;font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.03em;}
+
+table.ledger{width:100%;border-collapse:collapse;margin:16px 0;font-size:17px;}
+table.ledger th{background:var(--band);color:#f0ece0;text-align:left;padding:9px 12px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;}
+table.ledger td{padding:9px 12px;border-bottom:1px solid var(--line);}
+table.ledger tr:nth-child(even) td{background:var(--paper-2);}
+table.ledger td.amt{text-align:right;font-family:'IBM Plex Mono',monospace;color:var(--rust-dark);font-weight:600;}
+
+.chain{background:#fff;border:1px solid var(--line);padding:22px 24px;margin:16px 0;}
+.chain-step{display:flex;gap:16px;padding:11px 0;border-bottom:1px dashed var(--line);}
+.chain-step:last-child{border-bottom:none;}
+.chain-step .role{font-family:'IBM Plex Mono',monospace;color:var(--amber);font-size:12px;font-weight:600;flex-shrink:0;width:110px;}
+.chain-step .txt strong{color:var(--rust-dark);}
+
+.callout{background:var(--paper-2);border-left:4px solid var(--amber);padding:16px 20px;margin:16px 0;font-size:18px;}
+.callout strong{color:var(--rust-dark);}
+.flag{background:#fff;border:1px dashed var(--ink-soft);padding:13px 18px;margin:14px 0;font-size:14px;color:var(--ink-soft);}
+.flag .tag{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;}
+
+.full-sources{border:1px solid var(--line);background:#fff;margin:26px 0 0;}
+.full-sources summary{cursor:pointer;list-style:none;padding:15px 22px;background:var(--paper-2);font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--rust-dark);}
+.full-sources summary::-webkit-details-marker{display:none;}
+.full-sources-body{padding:18px 24px 24px;font-size:16px;}
+.full-sources-body a{color:var(--rust);}
+.full-sources-body h4{font-family:'Playfair Display',serif;font-size:14px;margin:16px 0 6px;padding-top:10px;border-top:1px solid var(--line);}
+.full-sources-body p{margin:0;color:var(--ink-soft);}
+
+footer{padding:28px 0 48px;color:var(--ink-soft);font-size:15px;}
+.section{max-width:860px;margin:0 auto;padding-left:24px;padding-right:24px;}
+.stat .label{font-size:14px !important;}
+@media(max-width:640px){table.ledger{font-size:15px;}.chain-step{flex-wrap:wrap;}.chain-step .role{width:100%;}}
+
+.hb-bar{background:#0d0b0a;border-bottom:1px solid #3a2f1c;padding:10px 20px;}
+.hb-bar a{display:flex;align-items:center;gap:12px;max-width:1100px;margin:0 auto;text-decoration:none;}
+.hb-bar img{width:52px;height:52px;border-radius:4px;display:block;flex:none;}
+.hb-name{font-family:'Cinzel','Trajan Pro',Georgia,serif;color:#d4af37;font-size:16px;letter-spacing:.14em;text-transform:uppercase;line-height:1.2;display:block;}
+.hb-sub{font-family:Georgia,serif;font-style:italic;color:#b8956a;font-size:12.5px;letter-spacing:.02em;display:block;margin-top:2px;}
+.hb-foot{background:#0d0b0a;color:#b8956a;text-align:center;padding:26px 20px 30px;font-family:Georgia,serif;}
+.hb-foot img{width:52px;height:52px;display:block;margin:0 auto 10px;}
+.hb-foot .hb-name{font-size:14px;}
+.hb-foot .hb-tag{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#8a7650;margin-top:8px;display:block;}
+@media(max-width:600px){.hb-bar{padding:8px 16px}.hb-bar img{width:38px;height:38px}.hb-name{font-size:13px}.hb-sub{font-size:11.5px}}
+
+html{font-size:112.5%}
+.hs-short{background:#FFFFFF;border:1px solid #D5DCE8;border-left:6px solid #1D4ED8;padding:18px 22px;margin:0 0 24px}
+.hs-short ul{margin:0;padding-left:22px}
+.hs-short li{margin-bottom:8px;max-width:68ch}
+.hs-toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.hs-toc a{font-family:Arial,sans-serif;font-size:.85rem;padding:8px 13px;border:1px solid #D5DCE8;background:#FFFFFF;color:#14213D;text-decoration:none;border-radius:999px}
+.hs-toc a:hover{border-color:#1D4ED8}
+.hs-plain{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:#F2F5FA;border:1px dashed #1D4ED8;padding:14px 18px;margin:20px 0;font-size:1rem}
+.hs-btn{display:inline-block;background:#1D4ED8;color:#fff !important;text-decoration:none;font-family:Arial,sans-serif;font-weight:bold;padding:11px 18px;border-radius:6px}
+.hs-pages{background:#FFFFFF;border:1px solid #D5DCE8;margin:0 0 24px}
+.hs-pages summary{cursor:pointer;padding:13px 18px;font-family:Arial,sans-serif;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:#14213D;font-weight:bold}
+.hs-pages ol{margin:0;padding:4px 18px 16px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:6px 18px}
+.hs-pages li{font-size:.95rem;line-height:1.35}
+.hs-pages li.cur{font-weight:bold}
+.hs-pages li.cur a{color:#14213D;text-decoration:none}
+.hs-pages small{display:block;font-size:.8rem;color:#3E4C66;font-weight:normal}
+.hs-parts{background:#F2F5FA;border:2px solid #1D4ED8;border-radius:6px;padding:14px 16px;margin:0 0 24px;font-family:Arial,sans-serif}
+.hs-parts .lab{font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;font-weight:bold;color:#14213D;margin:0 0 8px}
+.hs-parts ol{margin:0 0 10px;padding-left:24px;font-size:1rem;line-height:1.45}
+.hs-parts li.cur{font-weight:bold}
+.hs-parts li.cur a{color:#14213D;text-decoration:none}
+.hs-parts .nav{display:flex;flex-wrap:wrap;gap:10px}
+.hs-parts .nav a{display:inline-block;background:#1D4ED8;color:#fff;text-decoration:none;font-weight:bold;padding:10px 16px;border-radius:5px;font-size:1rem}
+.hs-flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.hs-flip{text-align:left;background:#FFFFFF;border:1px solid #D5DCE8;border-top:5px solid #1D4ED8;padding:14px 16px;cursor:pointer;font:inherit;color:#14213D;min-height:96px}
+.hs-flip .ft{font-weight:bold;font-size:1.05rem}
+.hs-flip .fh{font-family:Arial,sans-serif;font-size:.78rem;color:#3E4C66;margin-top:6px}
+.hs-flip .fd{display:none;margin-top:8px;font-size:.95rem}
+.hs-flip[aria-expanded="true"] .fd{display:block}
+.hs-flip[aria-expanded="true"] .fh{display:none}
+.hs-qa{display:grid;gap:10px}
+.hs-qa div{background:#FFFFFF;border-left:4px solid #1D4ED8;padding:12px 16px}
+.hs-qa b{display:block;font-family:Arial,sans-serif;font-size:.88rem;color:#1D4ED8;margin-bottom:4px}
+.hs-counter{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.hs-counter div{background:#0F1F3D;color:#FFFFFF;padding:14px;text-align:center}
+.hs-counter .n{font-family:Arial,sans-serif;font-size:1.7rem;font-weight:bold}
+.hs-counter .l{font-size:.82rem}
+.hs-updates{font-family:Arial,sans-serif;font-size:.88rem;color:#3E4C66;margin-top:14px}
+.hs-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.hs-cards a{display:block;background:#FFFFFF;border:1px solid #D5DCE8;border-top:5px solid #1D4ED8;padding:14px 16px;text-decoration:none;color:#14213D}
+.hs-cards a b{display:block;margin-bottom:4px}
+.hs-cards a span{font-size:.9rem;color:#3E4C66}
+.hs-upd{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.hs-upd li{background:#FFFFFF;border:1px solid #D5DCE8;border-left:6px solid #1D4ED8;padding:12px 16px}
+.hs-upd .d{display:block;font-family:Arial,sans-serif;font-weight:bold;font-size:.85rem;color:#1D4ED8;margin-bottom:4px}
+.hs-upd .s{display:block;font-size:.85rem;color:#3E4C66;margin-top:4px}
+.hs-bars{display:grid;grid-template-columns:minmax(110px,36%) 1fr;gap:12px 12px;align-items:center;font-family:Arial,sans-serif;font-size:1rem}
+.hs-bars .lab{text-align:right}
+.hs-bars .tr{display:flex;align-items:center}
+.hs-bars .fl{height:34px;background:#1D4ED8;border-radius:0 4px 4px 0;flex-shrink:0}
+.hs-bars .fl.alt{background:#0F1F3D}
+.hs-bars .v{margin-left:8px;font-weight:bold}
+.hs-fig{background:#FFFFFF;border:1px solid #D5DCE8;padding:18px 20px;margin:0 0 24px}
+.hs-fig h3{margin:0 0 4px;font-size:1.15rem}
+.hs-fig .sub{font-family:Arial,sans-serif;font-size:.88rem;color:#3E4C66;margin:0 0 14px}
+.hs-date{font-family:Arial,sans-serif;font-size:.9rem;margin-top:14px;opacity:.95}
+.mermaid{display:flex;justify-content:center;margin:12px 0}
+.mermaid svg{max-width:100% !important;height:auto}
+@media(max-width:640px){.hs-bars{grid-template-columns:minmax(90px,40%) 1fr;font-size:.9rem}}
+.hbx-top{margin:0}
+.hb-bar{background:#0d0b0a;border-bottom:1px solid #3a2f1c;padding:10px 20px}
+.hb-bar a{display:flex;align-items:center;gap:12px;max-width:1100px;margin:0 auto;text-decoration:none}
+.hb-bar img{width:52px;height:52px;border-radius:4px;display:block;flex:none}
+.hb-name{font-family:'Cinzel','Trajan Pro',Georgia,serif;color:#d4af37;font-size:16px;letter-spacing:.14em;text-transform:uppercase;line-height:1.2;display:block}
+.hb-sub{font-family:Georgia,serif;font-style:italic;color:#b8956a;font-size:12.5px;display:block;margin-top:2px}
+.hb-line-top{font-family:Georgia,serif;color:#e8d9b5;font-size:12.5px;display:block;margin-top:3px;line-height:1.4}
+.hbx-slim{background:#0e2438;color:#dbe7f0;font:600 14px/1.4 Arial,sans-serif;padding:7px 20px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hbx-slim a{color:#F3E3B3;text-decoration:underline}
+.hb-foot{background:#0d0b0a;color:#b8956a;text-align:center;padding:26px 20px 30px;font-family:Georgia,serif;line-height:1.5}
+.hb-foot img{width:52px;height:52px;display:block;margin:0 auto 10px}
+.hb-foot .hb-name,.hb-foot .hb-sub{display:block}
+.hb-foot .hb-tag{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#8a7650;margin-top:8px;display:block}
+.hb-line{max-width:720px;margin:14px auto 0;color:#e8d9b5;font-size:15.5px;line-height:1.5}
+.hb-tips{margin:16px 0 4px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hb-btn{display:inline-block;border:2px solid #d4af37;background:#d4af37;color:#0d0b0a!important;font:700 15px Georgia,serif;padding:10px 18px;border-radius:6px;text-decoration:none!important}
+.hb-btn2{background:transparent;color:#d4af37!important}
+.hb-small{font-size:12.5px;color:#8a7650;margin:6px 0 0}
+.hb-small a{color:#d4af37;text-decoration:underline}
+.hb-foot p{max-width:720px;margin-left:auto!important;margin-right:auto!important}
+.hbx-tools{max-width:980px;margin:14px auto 4px;padding:0 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;font-family:Arial,sans-serif;position:relative;z-index:2}
+.hbx-tool{display:inline-block;font:700 15px Arial,sans-serif;color:#13233F!important;background:#fff;border:1px solid #c8cfd6;border-radius:6px;padding:9px 13px;text-decoration:none!important;cursor:pointer;line-height:1.2}
+.hbx-tool:hover{border-color:#13233F}.hbx-cnchip b{color:#1f5f9e;font-family:ui-monospace,Menlo,monospace}
+.hbx-jump{flex-basis:100%;order:5;border:1px solid #c8cfd6;border-radius:6px;background:#fff;color:#13233F}.hbx-jump summary{cursor:pointer;padding:9px 13px;font:700 15px Arial,sans-serif}
+.hbx-jump ol{margin:0;padding:4px 16px 12px 36px}.hbx-jump li{margin:6px 0;font-size:16.5px}.hbx-jump a{color:#13233F}
+.hbx-shelfwrap{background:#0e2438;color:#dbe7f0;padding:26px 20px 30px;font:16px/1.5 Arial,sans-serif;margin-top:48px;position:relative;z-index:1}
+.hbx-shelfwrap .in{max-width:900px;margin:0 auto}
+.hbx-shelf{border:2px dashed #9fd0ee;border-radius:10px;padding:16px 18px}
+.hbx-cn-big{font:600 17px ui-monospace,Menlo,monospace;margin-bottom:12px;color:#fff}.hbx-cn-big b{color:#9fd0ee}
+.hbx-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.hbx-nav-btn{flex:1;min-width:220px;background:#12304a;border:1px solid #4d86ad;border-radius:8px;padding:12px 14px;color:#fff!important;text-decoration:none!important;font-size:16px}.hbx-nav-btn b{color:#9fd0ee;font-family:ui-monospace,Menlo,monospace}.hbx-off{opacity:.5}
+.hbx-list summary{cursor:pointer;font-weight:700;padding:6px 0}.hbx-list ol{list-style:none;margin:6px 0 0;padding:0}.hbx-list li{padding:6px 0;border-bottom:1px solid #2b4a63}.hbx-list a{color:#fff!important;text-decoration:none}
+.hbx-shelf-head{color:#9fd0ee;font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.1em}.hbx-cn{font-family:ui-monospace,Menlo,monospace;color:#9fd0ee;margin-right:6px}
+.hbx-find{margin:14px 0 4px}.hbx-find label{display:block;font-weight:700;margin-bottom:6px}.hbx-find div{display:flex;gap:8px;flex-wrap:wrap}.hbx-find input{flex:1;min-width:0;width:100%;padding:12px 14px;font-size:17px;border:2px solid #4d86ad;border-radius:6px;color:#13233F;background:#fff}.hbx-find button{padding:12px 18px;font-size:16px;font-weight:700;background:#9fd0ee;color:#0e2438;border:0;border-radius:6px;cursor:pointer}
+.hbx-search{font-size:15px;margin-top:12px}.hbx-search a,.hbx-search b{color:#9fd0ee}
+.hbx-totop{display:none;position:fixed;right:16px;bottom:16px;z-index:50;background:#0e2438;color:#fff!important;border:2px solid #9fd0ee;border-radius:24px;padding:10px 16px;font:700 15px Arial,sans-serif;text-decoration:none!important;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.hbx-dates{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+@media(max-width:600px){.hb-bar img{width:38px;height:38px}.hb-line-top{font-size:11.5px}}
+@media print{.hbx-tools,.hbx-totop{display:none}}
+/* Hive library standard (Nov. 2, 2026) */
+.hb-foot .hb-name{font-size:16px}
+.hb-foot .hb-sub{font-size:12.5px}
+.hbx-tools{margin-top:16px;margin-bottom:14px}
+.hbx-shelfwrap+.hb-foot{margin-top:0}
+.hbx-shelf details.hbx-list li,.hbx-shelf details.hbx-list p{font-size:16px!important}
+.hb-bar img[src="hive-bee.png"]{border-radius:50%}
+.hexagon img{width:100%;height:100%;display:block;border-radius:50%}
+.bm-bee{width:26px;height:26px;vertical-align:middle;margin-right:8px;display:inline-block;border-radius:50%}
+li a,td a,p a{overflow-wrap:anywhere}
+@media(max-width:700px){.mermaid,.hs-fig{overflow-x:auto;max-width:100%}table.ledger{display:block;overflow-x:auto;max-width:100%}}
+@media(max-width:700px){main table,.wrap table,section table{display:block;overflow-x:auto;max-width:100%}main svg,section svg{max-width:100%;height:auto}}
+.hs-table{width:100%;border-collapse:collapse;font-size:.95rem;margin:10px 0}.hs-table th{background:#0F1F3D;color:#fff;text-align:left;padding:8px}.hs-table td{border-bottom:1px solid #d6deea;padding:8px;vertical-align:top}.small{font-size:.85rem}.flag{font-weight:600;color:#8a5a00;background:#fff6dc;padding:2px 6px;border-radius:4px}
+.ab-row{display:flex;align-items:center;gap:10px;margin:6px 0;font-family:Arial,sans-serif}.ab-lab{width:38%;font-size:1rem}.ab-line{flex:1;display:flex;align-items:center;gap:8px}.ab-bar{display:inline-block;height:22px;border-radius:3px}.ab-val{font-weight:700;font-size:1rem;color:#0F1F3D;white-space:nowrap}.dn-wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center}.dn-leg{list-style:none;padding:0;font-family:Arial,sans-serif;font-size:1.02rem;flex:1;min-width:260px}.dn-leg li{margin:8px 0}.dl-sw{display:inline-block;width:16px;height:16px;border-radius:3px;margin-right:8px;vertical-align:middle}.tl{list-style:none;padding-left:0;border-left:4px solid #1f5fbf;margin-left:8px}.tl li{position:relative;padding:6px 0 10px 18px;font-family:Arial,sans-serif}.tl li:before{content:"";position:absolute;left:-10px;top:12px;width:14px;height:14px;border-radius:50%;background:#0F1F3D}.tl-d{display:block;font-weight:700;color:#0F1F3D}.tl-t{display:block;font-size:1.02rem}@media(max-width:640px){.ab-row{flex-direction:column;align-items:flex-start}.ab-lab{width:100%}.ab-line{width:100%}}
+.jump-sum{display:block;cursor:pointer;font:bold 18px Arial,sans-serif;color:#fff;background:#1b2a4a;padding:12px 16px;border-radius:8px;list-style:none;margin:18px 0 6px}.jump-sum::-webkit-details-marker{display:none}details.jump[open] .hs-toc{margin-top:10px}
+/* this page */
+header.band a{color:#BFDBFE}
+.nb{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 4px}
+.nb a{flex:1 1 30%;background:#14213D;color:#fff;text-decoration:none;font:700 17px/1.25 Arial,sans-serif;padding:12px 13px;border-radius:8px;border-bottom:5px solid #14213D}
+.nb a:hover,.nb a:focus{border-bottom-color:#A9822F}.nb b{color:#FFCB47;margin-right:7px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+.org{border:1px solid #D5DCE8;border-top:8px solid #1D4ED8;background:#F2F5FA;padding:18px 20px}
+.org.g{border-top-color:#A9822F;background:#FBF6E8}
+.org h3{font-size:25px;line-height:1.2;margin-bottom:4px}.org .d{font:600 16px Arial,sans-serif;color:#3E4C66;margin-bottom:12px}
+.org .p{padding:10px 0;border-top:1px solid #C9D2E2;font-size:19px;line-height:1.35}.org .p b{display:block;font-size:21px}
+.org .same{background:#14213D;color:#fff;margin:0 -10px 8px;padding:11px 12px;border:0;border-radius:6px}.org .same b{color:#FFCB47}
+.quote{border-left:6px solid #A9822F;background:#FBF6E8;padding:18px 22px;font-size:20px;margin:14px 0}
+.cap{font:600 16px/1.45 Arial,sans-serif;color:#3E4C66}
+.section ul{padding-left:24px}.section li{margin-bottom:9px}
+@media(max-width:700px){.two{grid-template-columns:1fr}.nb a{flex-basis:44%}}
+
+.bar{height:34px;border-radius:4px;min-width:6px}.bl{font:600 19px Arial,sans-serif;margin:14px 0 6px}
+.src{font:600 15px/1.4 Arial,sans-serif;color:#3E4C66}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.pick button{font:700 18px Arial,sans-serif;padding:11px 14px;border:2px solid #14213D;background:#fff;color:#14213D;border-radius:8px;cursor:pointer}.pick button[aria-pressed=true]{background:#14213D;color:#FFCB47}
+.dots{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;max-width:560px;margin:12px 0}.dots i{aspect-ratio:1;background:#D5DCE8;border-radius:3px}.dots i.on{background:#A9822F}
+.big{font:700 23px/1.35 Arial,sans-serif;margin:8px 0}
+
+/* dashboard */
+.tool{max-width:1080px;margin:0 auto;padding:36px 24px;border-bottom:1px solid var(--line)}
+.tool h2{font-size:27px;margin-bottom:8px}
+.fl{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.fl label{font:700 16px Arial,sans-serif;display:block}.fl select,.fl input{width:100%;margin-top:5px;font:400 18px Arial,sans-serif;padding:11px 10px;border:2px solid #14213D;border-radius:7px;background:#fff;color:#14213D;min-height:48px}
+.ct{font:600 16px/1.45 Arial,sans-serif;color:#3E4C66;margin:10px 0}
+table.dt{width:100%;border-collapse:collapse;font:400 17px/1.35 Arial,sans-serif}
+table.dt th{background:#14213D;color:#fff;text-align:left;padding:11px 9px;font-size:15px;position:sticky;top:0;vertical-align:bottom}
+table.dt td{padding:11px 9px;border-bottom:1px solid #D5DCE8;vertical-align:top}table.dt tr:nth-child(even) td{background:#F2F5FA}
+.dt .r{text-align:right;white-space:nowrap}table.dt th.r{white-space:normal;min-width:88px}table.dt td:first-child{min-width:210px}
+.sb{border:0;background:none;color:#1D4ED8;font:700 17px/1.3 Arial,sans-serif;text-align:left;text-decoration:underline;cursor:pointer;padding:0}
+.ty{display:block;font-size:14.5px;color:#3E4C66;margin-top:2px}.ty.c{color:#7A5A12;font-weight:700}
+.scr{max-height:680px;overflow:auto;border:1px solid #D5DCE8}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}.sc{border:1px solid #D5DCE8;border-top:8px solid #1D4ED8;padding:18px;background:#fff;min-width:0}.sc.b{border-top-color:#A9822F}
+.sc h3{font-size:24px;line-height:1.2}.sc h4{font:700 18px Arial,sans-serif;margin:20px 0 6px;color:#14213D}
+.sc dl{display:grid;grid-template-columns:1fr auto;font:400 17px/1.35 Arial,sans-serif;margin:0}.sc dt,.sc dd{padding:8px 0;border-bottom:1px solid #E3E9F2;margin:0}.sc dd{font-weight:700;text-align:right;padding-left:10px}
+.yr{display:grid;grid-template-columns:52px 1fr 66px;gap:8px;align-items:center;font:600 16px Arial,sans-serif;margin:5px 0}.yr i{display:block;height:20px;background:#1D4ED8;border-radius:3px}.sc.b .yr i{background:#A9822F}.yr .tk{background:#E6ECF7;border-radius:3px}
+.warn2{background:#FFF6DC;border-left:5px solid #A9822F;padding:11px 14px;font:400 16.5px/1.45 Arial,sans-serif;margin:10px 0}
+.sc summary{cursor:pointer;font:700 17px Arial,sans-serif;padding:10px 0}
+@media(max-width:760px){.fl{grid-template-columns:1fr 1fr}.cmp{grid-template-columns:1fr}.tool{padding:28px 16px}
+.scr{max-height:none;border:0;overflow:visible}main table.dt,.tool table.dt,table.dt tbody{display:block}table.dt thead{display:none}table.dt tr{display:block;border:1px solid #D5DCE8;border-top:5px solid #14213D;margin:0 0 12px;padding:10px 12px;background:#fff}table.dt td,table.dt tr:nth-child(even) td{display:flex;justify-content:space-between;gap:12px;background:#fff;padding:7px 0;border-bottom:1px solid #E3E9F2}table.dt td:first-child{display:block;min-width:0}table.dt td:last-child{border:0}table.dt td[data-l]:before{content:attr(data-l);font-weight:600;color:#3E4C66;text-align:left;white-space:normal}.dt .r{white-space:normal}}
+@media(max-width:430px){.fl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="hb-bar"><a href="https://webercountyhive.substack.com/" target="_blank" rel="noopener"><img src="hive-bee-mark.png" alt="Weber County Hive bee mark"><span><span class="hb-name">Weber County Hive</span><span class="hb-sub">Utah Hive Politics</span><span class="hb-line-top">The people's publication. We investigate what's best for the public as a whole, not any party or special interest.</span></span></a></div>
+<div class="hbx-slim"><span>Education · ED 100.10</span><span><a href="index.html">← Education home</a> · <a href="https://weber-county-hive.github.io/-weber-county-hive-index/">Hive library</a></span></div>
+<header class="band"><div class="wrap"><div class="kicker">Education · Look it up</div><h1 class="title">Compare Every Public School in Weber County</h1><p class="dek">Test scores, class size, teachers and spending for 88 public school locations. Every number is from a state file. No single number tells you if a school is good.</p><span class="caselabel">Weber District · Ogden District · 12 charter campuses</span><p class="hs-date">ED 100.10 · Posted Dec. 26, 2026 · Records checked Dec. 26, 2026</p></div></header>
+<div class="wrap"><nav class="nb" aria-label="Main parts of this page"><a href="#results"><b>1</b>Results</a><a href="#spending"><b>2</b>Spending</a><a href="#compare"><b>3</b>Compare two</a><a href="#gap"><b>4</b>The charter gap</a><a href="#rubric"><b>5</b>Our rubric</a><a href="#ask"><b>6</b>What to ask</a></nav></div>
+<section class="section" id="short"><h2>The short version</h2><ul>
+<li><b>Scores went up at most upper-grade schools.</b> From 2022 to 2026, our average of state test results rose at 16 of 17 schools with grades 7 to 9, and at 9 of 10 with 10th grade. In grades 3 to 5 it rose at 24 of 40. Only schools with full results in both years are counted.</li>
+<li><b>Large classes are in the upper grades.</b> This fall 238 of 1,873 counted core classes in grades 7 to 12 have 35 or more students (12.7%). Last fall it was 170 of 1,969 (8.6%). No counted elementary class has 35.</li>
+<li><b>The state’s charter spending breakdown has a gap, all over Utah.</b> For 2025 the state’s eight spending types add up to 99.9% of what district schools spent, and 55.1% of what charter schools spent. The charter totals are there. The state calls the rest “uncategorized.”</li></ul>
+<div class="callout">The state says this happens when a school’s data comes in without the codes needed to sort it. It is not evidence of missing money at any school.</div></section>
+<section class="tool" id="results"><h2>1. Results, classes and teachers</h2><p>Compare schools that teach the same grades. Tap a school’s name to see its full record.</p>
+<div class="fl"><label>Grades<select id="f1"><option value="E">Grades 3 to 5</option><option value="J">Grades 7 to 9</option><option value="H">Grade 10</option><option value="all">Every location</option></select></label><label>Schools<select id="f2"><option value="all">All public schools</option><option value="d">District schools</option><option value="c">Charter schools</option><option value="w">Weber School District</option><option value="o">Ogden School District</option></select></label><label>Sort by<select id="f3"><option value="n">School name</option><option value="s">Test average</option><option value="g">Growth points</option><option value="c">Class size, smallest first</option><option value="t">Teachers who stayed</option></select></label><label>Find a school<input id="f4" placeholder="Type a name"></label></div>
+<p class="ct" id="c1" aria-live="polite"></p><div class="scr"><table class="dt"><thead><tr><th>School</th><th class="r">Test average, spring 2026</th><th class="r">Growth points, of 56</th><th class="r">Middle class size, fall 2026</th><th class="r">Classes of 35+</th><th class="r">Teachers</th><th class="r">Teachers there 3+ years</th><th class="r">Low-income students</th></tr></thead><tbody id="r1"></tbody></table></div>
+<p class="cap" style="margin-top:14px"><b>Test average</b> is ours: the plain average of the share of students “proficient” on each grade’s state tests. It is not an official score. <b>Growth points</b> are the state’s own measure. A dash means the state has no number or hid it to protect students. It does not mean zero. Alternative and online schools serve different students, so don’t line them up with the rest.</p></section>
+<section class="tool" id="spending"><h2>2. What each school spent</h2><p>Reported spending, 2021 to 2025. It includes buildings and debt, so a school with a construction project can look expensive that year.</p>
+<div class="fl"><label>Year<select id="m1"><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option></select></label><label>Schools<select id="m2"><option value="all">All public schools</option><option value="d">District schools</option><option value="c">Charter schools</option><option value="w">Weber School District</option><option value="o">Ogden School District</option></select></label><label>Sort by<select id="m3"><option value="n">School name</option><option value="p">Spending per student</option><option value="t">Total spending</option><option value="i">Share for instruction</option><option value="f">Building projects</option></select></label><label>Find a school<input id="m4" placeholder="Type a name"></label></div>
+<p class="ct" id="c2" aria-live="polite"></p><div class="scr"><table class="dt"><thead><tr><th>School</th><th class="r">Total spent</th><th class="r">Per student</th><th class="r">Instruction</th><th class="r">Administration</th><th class="r">Building projects</th><th class="r">Debt</th></tr></thead><tbody id="r2"></tbody></table></div>
+<p class="cap" style="margin-top:14px">From the State Auditor’s <a href="https://transparent.utah.gov/spending-map/">school spending tool</a>. When a district did not say which school a cost was for, the state split it by enrollment, so some of each total is a share of district-wide costs. “Administration” includes district leaders too. “Gap” means the parts leave out more than 1% of the total, so we don’t show shares.</p></section>
+<section class="tool" id="compare"><h2>3. Compare two schools</h2><div class="fl" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"><label>First school<select id="a"></select></label><label>Second school<select id="b"></select></label></div><div class="cmp" id="cmp"></div></section>
+<section class="section" id="gap"><h2>4. The charter gap</h2><p>The State Auditor sorts each school’s spending into eight types, such as instruction and administration. We added the eight types up for every school in Utah and compared the sum with each school’s total.</p>
+<h3 style="font-size:21px;margin:16px 0 0">How much of the total the eight types explain</h3><div class="bl">2021: district schools 99.2%</div><div class="bar" style="background:#14213D;width:99.2%"></div><div class="bl">2021: charter schools 61.3%</div><div class="bar" style="background:#A9822F;width:61.3%"></div><div class="bl">2022: district schools 99.2%</div><div class="bar" style="background:#14213D;width:99.2%"></div><div class="bl">2022: charter schools 57.0%</div><div class="bar" style="background:#A9822F;width:57.0%"></div><div class="bl">2023: district schools 97.4%</div><div class="bar" style="background:#14213D;width:97.4%"></div><div class="bl">2023: charter schools 56.7%</div><div class="bar" style="background:#A9822F;width:56.7%"></div><div class="bl">2024: district schools 99.4%</div><div class="bar" style="background:#14213D;width:99.4%"></div><div class="bl">2024: charter schools 54.1%</div><div class="bar" style="background:#A9822F;width:54.1%"></div><div class="bl">2025: district schools 99.9%</div><div class="bar" style="background:#14213D;width:99.9%"></div><div class="bl">2025: charter schools 55.1%</div><div class="bar" style="background:#A9822F;width:55.1%"></div>
+<p class="cap" style="margin-top:14px">Our math from the state’s 2021 to 2025 tables. In 2025, 135 of 139 charter rows had a gap of more than 1%, and so did 44 of 896 district rows. All 11 Weber County charter campuses with a 2025 row had one.</p>
+<p><b>Are the charter totals right?</b> They come close to a second state report. For 2025 the <a href="https://schools.utah.gov/superintendentannualreport/financialoperations/fy2025/FY25%20Revenue%20Expenditure%20Fund%20Bal%20%20LEAs%20II.pdf">State Board of Education’s financial report</a> and the Auditor’s totals are within 7% of each other for every Weber County charter we could match. Some of those charters also run campuses in other counties.</p>
+<p><b>Here is that second report for the whole charter or district.</b> It does break spending down.</p>
+<table class="ledger" id="lt"><thead><tr><th>2025, whole organization</th><th>Total</th><th>Instruction</th><th>Share</th><th>School and district administration</th></tr></thead><tbody id="r3"></tbody></table>
+<p class="cap">Reported to the state and not audited there. Weber State University Charter Academy is left off because its table does not add up in the state’s report.</p>
+<p><b>What the state says:</b> a note on the <a href="https://transparent.utah.gov/spending-map/">spending tool</a>, under Spending Trends, says spending is “uncategorized” when the data sent in is missing the codes needed to sort it. It says charter schools send their data in different ways, so their uncategorized totals can “occasionally” be higher. (Read Dec. 26, 2026.)</p><p><b>What our count adds:</b> how often, and how much. In 2025 it was 135 of 139 charter rows, and close to half of all charter spending. The note doesn’t give numbers.</p><p><b>What we don’t know:</b> which codes were missing for each school, or whether the state has asked for them.</p></section>
+<section class="section" id="ways"><h2>Three ways to read it</h2><p><b>Could help:</b> the state gives this data away free, school by school, and a parent can check any number here.</p><p><b>Could cost the public:</b> with nearly half of charter spending not sorted into a type, a parent can’t use the state’s tool to see what share of a charter’s money reaches the classroom.</p><p><b>Neutral or not yet known:</b> scores, class sizes and spending move for many reasons, including which students a school serves. These records don’t show that one causes another.</p></section>
+<section class="section" id="rubric"><h2>5. Our rubric: a first look</h2><table class="ledger"><tr><th>Test</th><th>Grade</th><th>Why</th></tr><tr><td>Transparency</td><td>C</td><td>The spending tool is free and has 2025 numbers for 77 of the 88 locations here. A note explains why some spending isn’t sorted. It doesn’t say how much: close to half of charter spending in 2025</td></tr><tr><td>Financial accountability</td><td>C</td><td>Charter totals are close to the second state report. The parts don’t add up to the whole for 135 of 139 charter rows</td></tr><tr><td>Power</td><td>Not graded</td><td>Nothing in these records to grade</td></tr><tr><td>Community impact</td><td>Not graded</td><td>This page compares schools. It does not grade them</td></tr><tr><td>Environmental impact</td><td>Not graded</td><td>Nothing in these records to grade</td></tr></table><p class="cap">We grade how the state shows school spending to the public, not any school. On our rubric a C is the legal minimum. We didn’t test any law here, and this is our grade, not the state’s. This can change as records come in.</p></section>
+<section class="section" id="views"><h2>Four viewpoints</h2><div class="hs-qa"><div><b>The public</b>How does my child’s school compare with others that teach the same grades?</div><div><b>School leaders</b>Does this show the students we serve, or only our averages?</div><div><b>Business and taxpayers</b>What are we getting for what we spend, and how much of it is buildings?</div><div><b>An auditor</b>What would it take for charter data to arrive with the codes the state needs?</div></div></section>
+<section class="section" id="ask"><h2>6. Questions to ask, and who to ask</h2><div class="hs-qa"><div><b>Ask the Office of the State Auditor (transparent@utah.gov, 801-538-1025)</b>Your note says charters can “occasionally” have higher uncategorized totals. In 2025 it was 135 of 139 charter rows. Can the page show how much isn’t sorted?</div><div><b>Ask your charter school’s board</b>What share of last year’s spending went to instruction, and does the data we send the state include the codes it needs?</div><div><b>Ask your Weber or Ogden school board member</b>Which costs on my school’s total are district-wide costs shared out by enrollment?</div><div><b>Ask your principal</b>How many core classes have 35 or more students this year, and how many of your teachers have been here three years?</div></div></section>
+<section class="section" id="verify"><h2>Still being checked</h2><ul><li>Our copy of the spending tables was downloaded Dec. 25, 2026. The state’s table would not load for a second download on Dec. 26, so we checked the totals against the other state report instead.</li><li>The state says some districts’ elementary class counts are too high this fall because of a software change. It does not name them.</li><li>11 of the 88 locations have no 2025 spending row we could match.</li></ul><p>See something wrong? <a href="https://weber-county-hive.github.io/-weber-county-hive-index/tips.html#send">Tell us</a> and we’ll check it against the record.</p></section>
+<section class="section" id="cards"><h2>The two cards</h2><div class="two"><figure style="margin:0"><img src="weber-schools-compare-1.png" alt="Compare every public school in Weber County: 88 locations, 5 years, any two side by side" loading="lazy" style="width:100%;border:1px solid #D5DCE8"><figcaption class="cap">1. What you can look up here</figcaption></figure><figure style="margin:0"><img src="weber-schools-compare-2.png" alt="District schools 99.9% sorted, charter schools 55.1% sorted" loading="lazy" style="width:100%;border:1px solid #D5DCE8"><figcaption class="cap">2. The charter gap, all Utah, 2025</figcaption></figure></div></section>
+<section class="section" id="connects"><h2>Connected Hive work</h2><div class="hs-cards"><a href="weber-schools-class-size-budget.html"><b>Fewer Students, More Large Classes</b><span>Weber School District’s class sizes, staffing and savings</span></a><a href="all-private-or-charter.html"><b>What If Every School Were Private, or a Charter?</b><span>What the state’s records say it could cost</span></a><a href="utah-fits-all-weber.html"><b>Utah Fits All: what 1,068 counts</b><span>The voucher program in Weber County</span></a><a href="https://weber-county-hive.github.io/PIDS-Utah/weber-pid-school-funds.html"><b>Where Does Your School-Tax Dollar Go?</b><span>How tax on growth gets shared with projects</span></a><a href="weber-hive-hb55-edtech-privacy.html"><b>What 100 School Apps Send</b><span>Weber schools reported 580 apps in 2023</span></a></div></section>
+<section class="section" id="sources"><h2>Sources</h2><details class="full-sources"><summary>Show sources (tap to open)</summary><div class="full-sources-body"><h4>Which schools</h4><p><a href="https://gis.utah.gov/products/sgid/society/pre-k-through-12">State school locations</a> inside the <a href="https://gis.utah.gov/products/sgid/boundaries/county">county line</a>, 2026–27. Private schools are left out. Preschool, special, alternative and online programs are included.</p><h4>Test results</h4><p>State files by school and test: <a href="https://www.schools.utah.gov/datastatistics/_datastatisticsfiles_/_reports_/_assessments_/RISEAspireProficiencyRates2022.xlsx">2022</a>, <a href="https://www.schools.utah.gov/datastatistics/_datastatisticsfiles_/_reports_/_assessments_/RISEAspireProficiencyRates2023.xlsx">2023</a>, <a href="https://www.schools.utah.gov/datastatistics/_datastatisticsfiles_/_reports_/_assessments_/RISEAspireProficiencyRates2024.xlsx">2024</a>, <a href="https://www.schools.utah.gov/datastatistics/_datastatisticsfiles_/_reports_/_assessments_/RISEAspireProficiencyRates2025.xlsx">2025</a>, <a href="https://www.schools.utah.gov/datastatistics/_datastatisticsfiles_/_reports_/_assessments_/RISEAspireProficiencyRates2026.xlsx">2026</a>. We averaged 8 tests for grades 3 to 5, 9 for grades 7 to 9, and 3 for grade 10.</p><h4>Growth points</h4><p><a href="https://schools.utah.gov/assessment/_assessment_/_resources_/_accountability_/25AllSchoolsRankList.xlsx">State accountability list, 2025–26</a>.</p><h4>Class size</h4><p><a href="https://www.schools.utah.gov/datastatistics/_datastatisticsfiles_/_reports_/_classsize_/2026MedianClassSize.xlsx">October 2025</a> and <a href="https://www.schools.utah.gov/datastatistics/_datastatisticsfiles_/_reports_/_classsize_/2027MedianClassSize.xlsx">October 2026</a>. The state picks which courses count. We chose 35 as the line; it is not a legal limit.</p><h4>Enrollment</h4><p><a href="https://www.schools.utah.gov/datastatistics/_datastatisticsfiles_/_reports_/_enrollmentmembership_/2026FallEnrollmentGradeLevelDemographics.xlsx">Fall 2025</a> and <a href="https://www.schools.utah.gov/datastatistics/_datastatisticsfiles_/_reports_/_enrollmentmembership_/2027FallEnrollmentGradeLevelDemographics.xlsx">fall 2026</a>.</p><h4>Teachers</h4><p>Counts are from each school’s state profile for 2026–27, and count people, not full-time jobs. “There 3+ years” is from each school’s 2025–26 report card. Both are linked on each school’s record above.</p><h4>Spending</h4><p>State Auditor, <a href="https://transparent.utah.gov/spending-map/">school spending tool</a>, Comparison Tables, 2021 to 2025. State Board of Education, <a href="https://schools.utah.gov/superintendentannualreport/financialoperations/fy2025/FY25%20Revenue%20Expenditure%20Fund%20Bal%20%20LEAs%20II.pdf">2025 revenue and spending by district and charter</a>.</p></div></details></section>
+<script src="schools-data.js"></script>
+<script>(function(){var S=WCS.s,L=WCS.lea,$=function(i){return document.getElementById(i)},N=function(v){return typeof v==='number'&&isFinite(v)},
+esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})},
+num=function(v,d){return N(v)?v.toLocaleString('en-US',{maximumFractionDigits:d||0}):'—'},pc=function(v){return N(v)?num(v,1)+'%':'—'},usd=function(v){return N(v)?'$'+num(Math.round(v)):'—'},
+txt=function(v){return v==null?'—':v==='ND'?'Not shown':String(v).replace(' ','')};
+var ty=function(s){return s.ch?'Charter':s.l.replace('Weber District','Weber District school').replace('Ogden City District','Ogden District school').replace('Utah Schools for the Deaf and the Blind','State school')},
+inn=function(s,f){return f==='all'||(f==='c'&&s.ch)||(f==='d'&&!s.ch)||(f==='w'&&s.l==='Weber District')||(f==='o'&&s.l==='Ogden City District')},
+nm=function(s){return '<button class="sb" data-s="'+s.id+'">'+esc(s.n)+'</button><span class="ty'+(s.ch?' c':'')+'">'+esc(ty(s))+(s.on?' · Online':'')+(s.t!=='Regular Education'?' · '+esc(s.t.replace(' Education','')):'')+'</span>'},
+td=function(l,v){return '<td class="r" data-l="'+l+'">'+v+'</td>'},
+srt=function(R,k,g,asc){R.sort(function(a,b){if(k!=='n'){var x=g(a),y=g(b);if(N(x)&&N(y)&&x!==y)return asc?x-y:y-x;if(N(x)!==N(y))return N(x)?-1:1}return a.n.localeCompare(b.n)})};
+var ret=function(s){var p=parseFloat(s.ret);return isNaN(p)?null:p};
+function r1(){var g=$('f1').value,k=$('f3').value,q=$('f4').value.toLowerCase(),sp=g==='E'?'E':'S',acc=g==='H'?'H':'E';
+var R=S.filter(function(s){return(g==='all'||s.b[g])&&inn(s,$('f2').value)&&s.n.toLowerCase().indexOf(q)>-1});
+var T=function(s){return g==='all'?null:s.b[g][4]},G=function(s){return g==='all'?null:s.gr[acc]},C=function(s){return g==='all'?null:(s.c[sp]||[])[1]};
+srt(R,k,{s:T,g:G,c:C,t:ret}[k],k==='c');$('c1').textContent=R.length+' schools shown.'+(g==='all'?' Pick a grade group to see test averages, growth and class size.':'');
+$('r1').innerHTML=R.map(function(s){var c=g==='all'?null:s.c[sp];return '<tr><td>'+nm(s)+'</td>'+td('Test average, spring 2026',pc(T(s)))+td('Growth points, of 56',num(G(s),1))+td('Middle class size, fall 2026',c?num(c[1],1):'—')+td('Classes of 35+',c?c[2]+' of '+c[0]:'—')+td('Teachers',num(s.tch))+td('Teachers there 3+ years',txt(s.ret))+td('Low-income students',pc(s.eda))+'</tr>'}).join('')||'<tr><td>No school matches that.</td></tr>'}
+function r2(){var y=$('m1').value,k=$('m3').value,q=$('m4').value.toLowerCase(),R=S.filter(function(s){return inn(s,$('m2').value)&&s.n.toLowerCase().indexOf(q)>-1}),M=function(s){return s.sp[y]},sh=function(s,i){var m=M(s);return m&&m[2]&&m[0]?100*m[i]/m[0]:null};
+srt(R,k,{p:function(s){return M(s)&&M(s)[1]},t:function(s){return M(s)&&M(s)[0]},i:function(s){return sh(s,4)},f:function(s){return M(s)&&M(s)[2]?M(s)[11]:null}}[k]);
+$('c2').textContent=R.filter(M).length+' of '+R.length+' schools have a '+y+' spending row.';
+$('r2').innerHTML=R.map(function(s){var m=M(s),g=m&&!m[2]?'Gap':null;return '<tr><td>'+nm(s)+'</td>'+td('Total spent',usd(m&&m[0]))+td('Per student',usd(m&&m[1]))+td('Instruction',g||pc(sh(s,4)))+td('Administration',g||pc(sh(s,5)))+td('Building projects',g||usd(m&&m[11]))+td('Debt',g||usd(m&&m[10]))+'</tr>'}).join('')||'<tr><td>No school matches that.</td></tr>'}
+var CN=['Instruction','Administration','Student support','Operations and upkeep','Community services','Extracurricular','Debt','Building projects'],GN={E:'Grades 3 to 5',J:'Grades 7 to 9',H:'Grade 10'};
+function dl(a){return '<dl>'+a.map(function(p){return '<dt>'+p[0]+'</dt><dd>'+p[1]+'</dd>'}).join('')+'</dl>'}
+function card(s,k){var h='<div class="sc'+(k?' b':'')+'"><h3>'+esc(s.n)+'</h3><span class="ty'+(s.ch?' c':'')+'">'+esc(ty(s))+' · '+esc(s.city)+' · Grades '+esc(s.g.replace('PK','preschool'))+'</span>';
+h+='<h4>Students and teachers, fall 2026</h4>'+dl([['Students',num(s.e)],['Students last fall',num(s.e25)],['Teachers',num(s.tch)],['Teachers there 3+ years (2025–26)',txt(s.ret)],['Low-income students',pc(s.eda)],['Students learning English',pc(s.el)],['Students with disabilities',pc(s.dis)]]);
+var l=[];if(s.su)l.push('<a href="'+esc(s.su)+'" target="_blank" rel="noopener">State profile</a>');if(s.ru)l.push('<a href="'+esc(s.ru)+'" target="_blank" rel="noopener">State report card</a>');if(l.length)h+='<p class="ct">'+l.join(' · ')+'</p>';
+var c=[];if(s.c.E)c.push(['Elementary: middle class size',num(s.c.E[1],1)]);if(s.c.S)c.push(['Grades 7–12: middle class size',num(s.c.S[1],1)],['Grades 7–12: classes of 35+',s.c.S[2]+' of '+s.c.S[0]]);if(c.length)h+='<h4>Class size, October 2026</h4>'+dl(c);
+var b=Object.keys(s.b);h+=b.map(function(g){return '<h4>Test average, '+GN[g]+'</h4>'+s.b[g].map(function(v,i){return '<div class="yr"><span>'+(2022+i)+'</span><span class="tk"><i style="width:'+(N(v)?v:0)+'%"></i></span><span>'+pc(v)+'</span></div>'}).join('')}).join('')||'<h4>Test average</h4><p class="ct">No full set of state results for this location.</p>';
+h+='<h4>Spending</h4>';var ys=['2021','2022','2023','2024','2025'].filter(function(y){return s.sp[y]});
+if(!ys.length)h+='<p class="ct">No spending row we could match. That does not mean zero.</p>';else{h+='<dl>'+ys.map(function(y){return '<dt>'+y+': '+usd(s.sp[y][0])+' total</dt><dd>'+usd(s.sp[y][1])+' per student</dd>'}).join('')+'</dl>';var y=ys[ys.length-1],m=s.sp[y];
+h+=m[2]?'<h4>Where it went, '+y+'</h4>'+dl(CN.map(function(n,i){return [n,usd(m[4+i])]})):'<div class="warn2"><b>'+y+' breakdown not shown.</b> The state’s eight types add up to '+num(100*m[3]/m[0])+'% of this school’s total. <a href="#gap">See the charter gap</a>.</div>'}
+if(s.gt.length)h+='<details><summary>Every 2026 test (tap to open)</summary>'+dl(s.gt.map(function(t){return [esc(t[0]),N(t[1])?pc(t[1]):esc(t[1])]}))+'</details>';return h+'</div>'}
+var by={};S.forEach(function(s){by[s.id]=s});function cp(){$('cmp').innerHTML=card(by[$('a').value],0)+card(by[$('b').value],1)}
+var O=S.map(function(s){return '<option value="'+s.id+'">'+esc(s.n)+(s.ch?' (charter)':'')+'</option>'}).join('');$('a').innerHTML=O;$('b').innerHTML=O;
+['f1','f2','f3'].forEach(function(i){$(i).onchange=r1});$('f4').oninput=r1;['m1','m2','m3'].forEach(function(i){$(i).onchange=r2});$('m4').oninput=r2;$('a').onchange=$('b').onchange=cp;
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.sb');if(t){if($('b').value===t.dataset.s)$('b').value=$('a').value;$('a').value=t.dataset.s;cp();$('compare').scrollIntoView({behavior:'smooth'})}});
+$('r3').innerHTML=Object.keys(L).sort().filter(function(k){return L[k][8]}).map(function(k){var v=L[k];return '<tr><td>'+esc(k)+'</td><td class="amt">'+usd(v[0])+'</td><td class="amt">'+usd(v[1])+'</td><td class="amt">'+pc(100*v[1]/v[0])+'</td><td class="amt">'+usd(v[2]+v[3])+'</td></tr>'}).join('');
+$('f1').value='J';$('a').selectedIndex=0;var w=S.filter(function(s){return s.b.J&&s.reg.J});$('a').value=w[0].id;$('b').value=w[1].id;r1();r2();cp()})();
+</script>
+<div class="wrap"><p class="hs-date">We report public records. You decide.</p></div>
+<div class="hbx-shelfwrap"><div class="in"><div class="hbx-shelf" id="hbx-shelf"></div></div></div>
+<div class="hb-foot"><img src="hive-bee-mark.png" alt=""><span class="hb-name">Weber County Hive</span><span class="hb-sub">Utah Hive Politics</span><span class="hb-tag">Local roots · Statewide reporting · Public records · You decide</span><p class="hb-follow"><b>Follow the Hive:</b> <a href="https://webercountyhive.substack.com/subscribe">Subscribe free on Substack</a> · <a href="https://www.youtube.com/@uthive">YouTube @uthive</a> · <a href="https://www.instagram.com/uthivepolitics/">Instagram @uthivepolitics</a> · <a href="https://www.facebook.com/1143312335530461">Facebook: Weber County Hive</a> · <a href="https://www.tiktok.com/@uthivepolitics">TikTok @uthivepolitics</a> · <a href="https://bsky.app/profile/webercountyhive.bsky.social">Bluesky</a></p></div>
+<script data-goatcounter="https://weberhive.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="ed-shelf.js?v=3"></script>
+</body></html>

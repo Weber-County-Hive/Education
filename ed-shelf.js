@@ -61,6 +61,11 @@ var HBX = {
       "callNumber": "ED 100.09",
       "slug": "all-private-or-charter",
       "name": "What If Every Utah School Were Private, or a Charter?"
+    },
+    {
+      "callNumber": "ED 100.10",
+      "slug": "weber-county-schools-dashboard",
+      "name": "Compare Every Public School in Weber County"
     }
   ],
   "shelves": {
